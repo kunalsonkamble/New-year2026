@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year </title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Georgia, serif;
+}
+
+body{
+  min-height:100vh;
+  background: radial-gradient(circle at bottom, #2b1055, #000);
+  color:#f5f5f5;
+  overflow-x:hidden;
+}
+
+/* STAR CANVAS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+
+.container{
+  max-width:720px;
+}
+
+/* TEXT */
+h1{
+  font-size:44px;
+  margin-bottom:30px;
+}
+
+h2{
+  font-size:30px;
+  margin-bottom:25px;
+}
+
+p{
+  font-size:18px;
+  line-height:1.9;
+  margin-bottom:22px;
+  opacity:0.95;
+}
+
+/* FADE */
+.fade{
+  animation: fadeIn 1.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(25px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* SHAYARI GLOW (mobile-safe) */
+.shayari-box{
+  background: rgba(255,255,255,0.10);
+  border-radius:16px;
+  padding:30px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.25);
+}
+
+.shayari{
+  font-size:17px;
+  text-align:left;
+  line-height:2;
+}
+
+.signature{
+  margin-top:40px;
+  font-size:16px;
+  opacity:0.8;
+}
+
+.scroll{
+  margin-top:40px;
+  font-size:14px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- SECTION 1 -->
+<section>
+  <div class="container fade">
+    <h1>Happy New Year ✨</h1>
+
+    <p>
+      A new year doesn’t arrive with noise,<br>
+      it comes quietly —<br>
+      with fresh mornings,<br>
+      softer thoughts,<br>
+      and space to grow.
+    </p>
+
+    <p>
+      Wishing you a year that feels<br>
+      calm,<br>
+      kind,<br>
+      and gently yours.
+    </p>
+
+    <p class="signature">— for Lakshu</p>
+    <div class="scroll"> scroll</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section>
+  <div class="container fade">
+    <h2>Some words, quietly written</h2>
+
+    <div class="shayari-box">
+      <div class="shayari">
+        me khud se puchta hoon<br>
+        tujhe itna kyun chah leta hoon,<br>
+        dil thoda ruk ke kehta hai—<br>
+        jab koi khoobsurti shor na kare<br>
+        toh dil khud hi uski taraf jhuk jaata hai.<br><br>
+
+        uski khoobsurti dikhawa nahi karti,<br>
+        na aankhon ko rokti hai,<br>
+        bas dheere se<br>
+        soch ke beech aa kar<br>
+        sawaalon ko chup kara deti hai.<br><br>
+
+        haan maanta hoon<br>
+        ye har sawaal ka jawab nahi,<br>
+        par kya karoon—<br>
+        kuch ehsaas samjhaaye nahi jaate,<br>
+        bas mehsoos kiye jaate hain.<br><br>
+
+        phir khud se kehta hoon<br>
+        itne sawaal kyun rakhoon,<br>
+        jab uski ek saadgi hi<br>
+        dil ke liye<br>
+        kaafi lag jaati hai.
+      </div>
+    </div>
+
+    <div class="scroll"> scroll</div>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section>
+  <div class="container fade">
+    <h2>A small note</h2>
+
+    <p>
+      This isn’t meant to explain anything,<br>
+      or expect anything.
+    </p>
+
+    <p>
+  Is saal ke liye bas ek wish—<br>
+  khud ka khayal rakhna,<br>
+  aur tumhari muskaan<br>
+  waise hi rahe<br>
+  jaise hai, beautiful 🤌🏻 
+</p>
+
+<p class="signature">Happy New Year ✨</p>
+
+    <p class="signature">— wishing you well Nepali momo😁<p>
+  Is saal ke liye bas ek wish—<br>
+  khud ka khayal rakhna,<br>
+  aur tumhari muskaan<br>
+  waise hi rahe<br>
+  jaise hai, beautiful 🤌🏻
+</p>
+
+<p class="signature">Happy New Year ✨</p></p>
+  </div>
+</section>
+
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+const STAR_COUNT = 120;
+
+for(let i=0;i<STAR_COUNT;i++){
+  stars.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*1.5,
+    speed: Math.random()*0.3 + 0.1
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "white";
+
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+    s.y -= s.speed;
+    if(s.y < 0){
+      s.y = canvas.height;
+      s.x = Math.random()*canvas.width;
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.onresize = ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+};
+</script>
+
+</body>
+</html>
